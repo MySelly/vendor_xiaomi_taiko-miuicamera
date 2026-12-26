@@ -1,0 +1,63 @@
+//
+// Xiaomi camera app of the Redmi Pad 2 (stock HyperOS 3, version 6.2.001130.0), changed to run on Android 17
+//
+
+soong_namespace {
+}
+
+// The app is over the 100 MB file limit of GitHub, so it is stored in two parts
+genrule {
+    name: "MiuiCamera_apk",
+    srcs: [
+        "app/MiuiCamera.apk.part0",
+        "app/MiuiCamera.apk.part1",
+    ],
+    out: ["MiuiCamera.apk"],
+    cmd: "cat $(location app/MiuiCamera.apk.part0) $(location app/MiuiCamera.apk.part1) > $(out)",
+}
+
+android_app_import {
+    name: "MiuiCamera",
+    owner: "xiaomi",
+    apk: ":MiuiCamera_apk",
+    certificate: "platform",
+    privileged: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    enforce_uses_libs: false,
+    overrides: [
+        "Aperture",
+        "Camera2",
+    ],
+    required: [
+        "default-permissions_com.android.camera",
+        "initial-package-stopped-states_com.android.camera",
+        "privapp-permissions_com.android.camera",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions_com.android.camera",
+    src: "permissions/privapp-permissions_com.android.camera.xml",
+    sub_dir: "permissions",
+    filename_from_src: true,
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "default-permissions_com.android.camera",
+    src: "permissions/default-permissions_com.android.camera.xml",
+    sub_dir: "default-permissions",
+    filename_from_src: true,
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "initial-package-stopped-states_com.android.camera",
+    src: "permissions/initial-package-stopped-states_com.android.camera.xml",
+    sub_dir: "sysconfig",
+    filename_from_src: true,
+    product_specific: true,
+}
