@@ -3,7 +3,7 @@
 #
 
 PRODUCT_SOONG_NAMESPACES += \
-    vendor/xiaomi/camera
+    vendor/xiaomi/taiko-miuicamera
 
 PRODUCT_PACKAGES += \
     MiuiCamera
